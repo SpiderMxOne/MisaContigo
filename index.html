@@ -3,20 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MisaContigo | Tu Misal Digital, Android Auto y Acompañante Espiritual</title>
+    <title>MisaContigo | Tu Fe Siempre Cerca - Misal, Rosario y Android Auto</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #1A237E;
             --primary-light: #3949AB;
+            --primary-dark: #0D1b48;
             --accent: #D4AF37;
+            --accent-light: #F3E5AB;
             --bg: #FFFFFF;
             --surface: #F8FAFC;
+            --surface-card: #FFFFFF;
             --text-main: #0F172A;
             --text-muted: #64748B;
-            --glass: rgba(255, 255, 255, 0.8);
+            --glass: rgba(255, 255, 255, 0.85);
+            --shadow: 0 20px 40px rgba(26, 35, 126, 0.08);
+            --radius: 24px;
         }
 
         * {
@@ -34,122 +39,160 @@
             overflow-x: hidden;
         }
 
-        h1, h2, h3 {
+        h1, h2, h3, h4 {
             font-family: 'Playfair Display', serif;
             color: var(--primary);
         }
 
-        /* --- Modern Navigation --- */
+        /* --- Navigation --- */
         nav {
             position: fixed;
             top: 0;
             width: 100%;
             background: var(--glass);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             z-index: 1000;
-            border-bottom: 1px solid rgba(26, 35, 126, 0.1);
-            padding: 1.2rem 2rem;
+            border-bottom: 1px solid rgba(26, 35, 126, 0.08);
+            padding: 1rem 2.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .logo {
-            font-weight: 800;
-            font-size: 1.5rem;
-            color: var(--primary);
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--primary);
             letter-spacing: -0.5px;
+            font-family: 'Playfair Display', serif;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
+            gap: 2rem;
         }
 
         .nav-links a {
-            margin-left: 2rem;
             text-decoration: none;
             color: var(--text-main);
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             transition: color 0.3s;
-        }
-
-        .lang-switch {
-            background: rgba(26, 35, 126, 0.08);
-            padding: 0.4rem 0.8rem;
-            border-radius: 8px;
-            color: var(--primary) !important;
-            font-weight: 700 !important;
-        }
-
-        .nav-links a.btn-primary {
-            color: white !important;
-            background: var(--primary);
-            padding: 0.6rem 1.5rem;
-            border-radius: 10px;
         }
 
         .nav-links a:hover {
             color: var(--primary);
         }
 
+        .btn-nav {
+            background: var(--primary) !important;
+            color: white !important;
+            padding: 0.6rem 1.4rem !important;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(26, 35, 126, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s !important;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(26, 35, 126, 0.3);
+        }
+
         /* --- Hero Section --- */
         .hero {
-            padding: 10rem 2rem 6rem;
+            padding: 11rem 2rem 6rem;
             text-align: center;
-            background: radial-gradient(circle at top right, #E8EAF6 0%, #FFFFFF 50%);
-            min-height: 80vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            background: radial-gradient(circle at top, #E8EAF6 0%, #FFFFFF 60%);
+            position: relative;
         }
 
         .hero-badge {
-            background: var(--primary-light);
-            color: white;
-            padding: 0.5rem 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.15);
+            color: #8A6D0B;
+            padding: 0.5rem 1.25rem;
             border-radius: 50px;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-bottom: 2rem;
-            animation: fadeInDown 1s ease;
+            border: 1px solid rgba(212, 175, 55, 0.3);
         }
 
         .hero h1 {
-            font-size: clamp(3rem, 8vw, 5rem);
-            line-height: 1.1;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1.15;
             margin-bottom: 1.5rem;
-            animation: fadeInUp 1s ease;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .hero p {
-            max-width: 600px;
-            font-size: 1.25rem;
+            max-width: 680px;
+            font-size: 1.2rem;
             color: var(--text-muted);
-            margin-bottom: 3rem;
-            animation: fadeInUp 1.2s ease;
+            margin: 0 auto 2.5rem;
         }
 
-        .btn-download {
+        .cta-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .btn-google-play {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
             background: var(--primary);
             color: white;
-            padding: 1rem 2.5rem;
-            border-radius: 14px;
+            padding: 1rem 2.2rem;
+            border-radius: 16px;
             text-decoration: none;
-            font-weight: 600;
-            box-shadow: 0 10px 30px rgba(26, 35, 126, 0.2);
-            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: 700;
+            font-size: 1.05rem;
+            box-shadow: 0 12px 30px rgba(26, 35, 126, 0.25);
+            transition: all 0.3s ease;
         }
 
-        .btn-download:hover {
+        .btn-google-play:hover {
+            background: var(--primary-light);
             transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(26, 35, 126, 0.3);
+            box-shadow: 0 18px 35px rgba(26, 35, 126, 0.35);
+        }
+
+        .banner-preview {
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+            border: 4px solid white;
+        }
+
+        .banner-preview img {
+            width: 100%;
+            height: auto;
+            display: block;
         }
 
         /* --- Features Section --- */
@@ -164,171 +207,346 @@
             margin-bottom: 5rem;
         }
 
-        .section-header h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .section-header h2 {
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             gap: 2.5rem;
         }
 
         .card {
             background: var(--surface);
-            padding: 3rem 2rem;
-            border-radius: 32px;
-            transition: transform 0.4s;
-            border: 1px solid rgba(0,0,0,0.03);
-            display: flex;
-            flex-direction: column;
+            padding: 3rem 2.5rem;
+            border-radius: var(--radius);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            position: relative;
+            overflow: hidden;
         }
 
         .card:hover {
-            transform: scale(1.03);
+            transform: translateY(-6px);
             background: white;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+            box-shadow: var(--shadow);
+            border-color: rgba(26, 35, 126, 0.1);
         }
 
-        .card-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
+        .card-icon-box {
+            width: 64px;
+            height: 64px;
+            background: rgba(26, 35, 126, 0.08);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* --- Screenshots Gallery --- */
+        .gallery-section {
+            background: var(--surface);
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .screenshot-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .screenshot-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .screenshot-card img {
+            width: 100%;
+            height: auto;
             display: block;
         }
 
-        .card h3 { margin-bottom: 1rem; font-size: 1.5rem; }
-
-        /* --- Info Bar --- */
-        .info-bar {
-            background: var(--primary);
-            color: white;
-            padding: 6rem 2rem;
-            text-align: center;
-            margin-top: 4rem;
+        .screenshot-caption {
+            padding: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
         }
 
-        .info-bar p { max-width: 800px; margin: 0 auto 2rem; font-size: 1.1rem; opacity: 0.9; }
+        /* --- Personal Touch Section --- */
+        .personal-touch {
+            padding: 8rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #1A237E 0%, #3949AB 100%);
+            color: white;
+            padding: 4rem 3rem;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px rgba(26, 35, 126, 0.2);
+            position: relative;
+        }
+
+        .quote-box h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .quote-box p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .author-info {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .author-title {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
 
         /* --- Footer --- */
         footer {
-            padding: 4rem 2rem;
+            padding: 5rem 2rem 3rem;
             text-align: center;
-            border-top: 1px solid #eee;
-            background: var(--surface);
+            border-top: 1px solid #E2E8F0;
+            background: #FFFFFF;
         }
 
-        .footer-links { margin-bottom: 2rem; }
-        .footer-links a { color: var(--text-muted); margin: 0 1rem; text-decoration: none; font-size: 0.9rem; }
-        .footer-links a:hover { color: var(--primary); }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+        .footer-links {
+            margin-bottom: 2.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
         }
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-disclaimer {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
         }
 
         @media (max-width: 768px) {
             .nav-links { display: none; }
-            .hero h1 { font-size: 3.5rem; }
+            .hero { padding: 9rem 1.5rem 4rem; }
+            .quote-box { padding: 3rem 1.5rem; }
         }
     </style>
 </head>
 <body>
 
 <nav>
-    <a href="#" class="logo">MisaContigo</a>
+    <a href="#" class="logo-container">
+        <span class="logo-icon">⛪</span>
+        <span class="logo-text">MisaContigo</span>
+    </a>
     <div class="nav-links">
         <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#capturas">Capturas</a>
+        <a href="#nosotros">Nuestra Misión</a>
         <a href="privacidad.html">Privacidad</a>
-        <a href="terminos.html">Términos</a>
-        <a href="index_en.html" class="lang-switch">🇬🇧 EN</a>
-        <a href="mailto:spidermxone@gmail.com" class="btn-primary">Soporte</a>
+        <a href="https://play.google.com/store/apps/details?id=com.spidermx.misacontigo" class="btn-nav">Descargar App</a>
     </div>
 </nav>
 
 <section class="hero">
-    <div class="hero-badge">Trascendencia Digital y Fe</div>
-    <h1>Tu fe, siempre <br> contigo.</h1>
-    <p>La experiencia católica más completa para México y ahora en tu automóvil: liturgia oficial, Android Auto manos libres, guías estacionales completas y conexión familiar.</p>
-    <div class="cta-group">
-        <a href="https://play.google.com/store/apps/details?id=com.spidermx.misacontigo" class="btn-download">Descargar en Google Play</a>
+    <div class="hero-badge">✨ Fe, Tradición y Cercanía</div>
+    <h1>Tu fe, siempre <br> contigo en cada momento.</h1>
+    <p>La experiencia católica más completa para México y Latinoamérica. Lleva el Misal diario, reza el Santo Rosario en Android Auto y mantén unida a tu familia en oración.</p>
+
+    <div class="cta-container">
+        <a href="https://play.google.com/store/apps/details?id=com.spidermx.misacontigo" class="btn-google-play">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024a1.5 1.5 0 0 1 .61-1.21zm11.314 11.314l2.122 2.122-9.61 5.556 7.488-7.678zm2.828-2.828l3.182 1.838a1 1 0 0 1 0 1.732l-3.182 1.838-2.122-2.122 2.122-2.122zm-2.828-2.828L7.435 5.25l9.61 5.556-2.122 2.122z"/></svg>
+            Descargar en Google Play
+        </a>
+    </div>
+
+    <div class="banner-preview">
+        <img src="images/Banner.png" alt="MisaContigo Banner Oficial">
     </div>
 </section>
 
 <section class="features" id="funcionalidades">
     <div class="section-header">
-        <h2>Un Ecosistema Espiritual</h2>
-        <p>Tecnología premium diseñada para acompañar tu vida de gracia en todo momento.</p>
+        <h2>Un Ecosistema Espiritual Completo</h2>
+        <p>Diseñado con amor y devoción para acompañar tu vida de gracia en todo lugar.</p>
     </div>
 
     <div class="grid">
         <div class="card">
-            <span class="card-icon">🚗</span>
-            <h3>Android Auto & Modo Conducción</h3>
-            <p>Aprovecha el tiempo en el tráfico. Escucha y reza el <strong>Santo Rosario guiado</strong> y oraciones esenciales a través de los altavoces de tu auto de forma 100% segura y manos libres.</p>
+            <div class="card-icon-box">🚗</div>
+            <h3>Android Auto & Manos Libres</h3>
+            <p>Aprovecha tus trayectos en el tráfico. Reza el <strong>Santo Rosario guiado</strong> y escucha oraciones esenciales a través de los altavoces de tu automóvil de forma 100% segura.</p>
         </div>
         <div class="card">
-            <span class="card-icon">📅</span>
-            <h3>Tiempos y Fiestas de México</h3>
-            <p>Guías estacionales completas y sin interrupciones para vivir las Posadas, Cuaresma, Viacrucis de 14 estaciones, Día de Muertos y la Guadalupana en familia.</p>
+            <div class="card-icon-box">📖</div>
+            <h3>Misal Diario & Lecturas</h3>
+            <p>Acceso garantizado a la liturgia oficial para México. Sigue la palabra de Dios del día con lecturas completas, salmos y evangelio respaldados por fuentes eclesiásticas.</p>
         </div>
         <div class="card">
-            <span class="card-icon">📖</span>
-            <h3>Misal Oficial con Fallback</h3>
-            <p>Acceso garantizado a las lecturas de <strong>misal.mx</strong> (CEM). Nuestro sistema inteligente asegura que siempre tengas la liturgia del día, sin interrupciones.</p>
+            <div class="card-icon-box">👨‍👩‍👧‍👦</div>
+            <h3>Círculo de Oración Familiar</h3>
+            <p>Une a tus seres queridos en la distancia. Comparte intenciones de oración, enciende velas virtuales interactivas y acompáñense mutuamente en la fe.</p>
         </div>
         <div class="card">
-            <span class="card-icon">🕯️</span>
-            <h3>Círculo de Familia Colaborativo</h3>
-            <p>Une a tu familia en oración. Comparte intenciones obligatorias y elimina o únete en oración con un contador inteligente que evita duplicados por usuario.</p>
+            <div class="card-icon-box">📅</div>
+            <h3>Tiempos y Fiestas Litúrgicas</h3>
+            <p>Guías detalladas para vivir con devoción las Posadas, Adviento, Cuaresma, Viacrucis de 14 estaciones, Día de Muertos y la Fiesta de la Virgen de Guadalupe.</p>
         </div>
         <div class="card">
-            <span class="card-icon">⛰️</span>
+            <div class="card-icon-box">📖</div>
+            <h3>Glosario y Vocabulario Católico</h3>
+            <p>Resuelve tus dudas sobre la fe con explicaciones profundas y fundamentadas en el Catecismo de la Iglesia Católica sobre términos como indulgencias, sacramentos y liturgia.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon-box">🇲🇽</div>
+            <h3>Santoral de México</h3>
+            <p>Conoce la vida heroica de los santos y mártires mexicanos. Una biblioteca cultural e histórica con biografías detalladas e iconografía sacra.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon-box">🏔️</div>
             <h3>Camino del Peregrino</h3>
-            <p>Visualiza tu crecimiento espiritual. Gana puntos de gracia, sube de nivel y recorre un mapa de fe basado en tu constancia en la Misa y la oración.</p>
+            <p>Visualiza tu constancia espiritual. Gana puntos de gracia, incrementa tus días en oración y recorre un hermoso mapa interactivo de crecimiento en la gracia.</p>
         </div>
         <div class="card">
-            <span class="card-icon">🇲🇽</span>
-            <h3>Santoral Mexicano</h3>
-            <p>Descubre la vida heroica de nuestros santos locales. Una biblioteca detallada con biografías, fechas de canonización e iconografía sacra de alta calidad.</p>
+            <div class="card-icon-box">🖼️</div>
+            <h3>Evangelización y Compartir</h3>
+            <p>Genera hermosas tarjetas de bendición con citas bíblicas y oraciones del día diseñadas profesionalmente para compartir con un toque en WhatsApp.</p>
         </div>
         <div class="card">
-            <span class="card-icon">📱</span>
-            <h3>Widget de Inspiración</h3>
-            <p>Lleva la Palabra de Dios a tu pantalla de inicio. Un carrusel dinámico que rota entre la Palabra de Vida, el Santo del día y la Oración diaria.</p>
-        </div>
-        <div class="card">
-            <span class="card-icon">🖼️</span>
-            <h3>Evangelización Viral</h3>
-            <p>Genera y comparte hermosas <strong>tarjetas de bendición</strong>. Comparte la Palabra de Vida y las oraciones del día con diseños elegantes listos para WhatsApp.</p>
-        </div>
-        <div class="card">
-            <span class="card-icon">🙏</span>
-            <h3>Biblioteca de 100+ Oraciones</h3>
-            <p>Textos íntegros y completos sin puntos suspensivos. Las plegarias más queridas de México y la Iglesia Universal disponibles 100% offline.</p>
+            <div class="card-icon-box">🙏</div>
+            <h3>100+ Oraciones Católicas</h3>
+            <p>Un devocionario completo con oraciones tradicionales en formato íntegro y sin recortes, disponible 100% offline para cuando más lo necesites.</p>
         </div>
     </div>
 </section>
 
-<section class="info-bar">
-    <p>MisaContigo une la tradición milenaria de la Iglesia con la vanguardia tecnológica para brindar consuelo, guía y comunidad en todo lugar, incluso al volante.</p>
-    <div style="font-size: 0.9rem; opacity: 0.8;">
-        <p style="font-weight: 800;">Diego Torres Barragán</p>
-        <span>Desarrollador y Creador</span>
+<section class="gallery-section" id="capturas">
+    <div class="section-header">
+        <h2>Conoce la Aplicación por Dentro</h2>
+        <p>Una interfaz elegante, intuitiva y diseñada con estética litúrgica moderna.</p>
+    </div>
+
+    <div class="gallery-grid">
+        <div class="screenshot-card">
+            <img src="images/PantallaPrincipal.jpg" alt="Pantalla Principal MisaContigo">
+            <div class="screenshot-caption">Pantalla Principal</div>
+        </div>
+        <div class="screenshot-card">
+            <img src="images/PantallaRosario.jpg" alt="Santo Rosario Interactivo">
+            <div class="screenshot-caption">Santo Rosario Guiado</div>
+        </div>
+        <div class="screenshot-card">
+            <img src="images/PantallaConfesa.jpg" alt="Guía de Confesión">
+            <div class="screenshot-caption">Examen de Conciencia</div>
+        </div>
+        <div class="screenshot-card">
+            <img src="images/PantallaPeticiones.jpg" alt="Círculo Familiar">
+            <div class="screenshot-caption">Círculo de Oración</div>
+        </div>
+        <div class="screenshot-card">
+            <img src="images/PantallaTemporadas.jpg" alt="Tiempos Litúrgicos">
+            <div class="screenshot-caption">Fiestas y Temporadas</div>
+        </div>
+        <div class="screenshot-card">
+            <img src="images/PantallaOraciones.jpg" alt="Devocionario Católico">
+            <div class="screenshot-caption">Devocionario y Oraciones</div>
+        </div>
+        <div class="screenshot-card">
+            <img src="images/PantallaAjustes.jpg" alt="Ajustes y Personalización">
+            <div class="screenshot-caption">Temas y Liturgia</div>
+        </div>
+    </div>
+</section>
+
+<section class="personal-touch" id="nosotros">
+    <div class="quote-box">
+        <h3>Una Misión de Fe y Cercanía</h3>
+        <p>
+            "MisaContigo nació del deseo profundo de acercar los tesoros de nuestra fe católica a la vida diaria de las familias. Queremos que la oración, el Misal y el amor de Dios estén al alcance de tu mano, ya sea en el hogar o al volante en el camino a casa."
+        </p>
+        <div class="author-info">Diego Torres Barragán</div>
+        <div class="author-title">Creador y Desarrollador de MisaContigo</div>
     </div>
 </section>
 
 <footer>
     <div class="footer-links">
-        <a href="privacidad.html">Privacidad</a>
-        <a href="terminos.html">Términos</a>
-        <a href="mailto:spidermxone@gmail.com">Soporte</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#capturas">Capturas</a>
+        <a href="privacidad.html">Política de Privacidad</a>
+        <a href="terminos.html">Términos y Condiciones</a>
+        <a href="mailto:spidermxone@gmail.com">Soporte Técnico</a>
     </div>
-    <p style="color: var(--text-muted); font-size: 0.75rem; max-width: 600px; margin: 0 auto 1.5rem; opacity: 0.7;">
-        Las lecturas litúrgicas para México y los textos de 'Palabra de Vida' son cortesía de misal.mx y fuentes bíblicas oficiales. Los textos sagrados son propiedad de la Conferencia del Episcopado Mexicano (CEM) y sus respectivos autores. MisaContigo es una plataforma independiente de evangelización sin fines de lucro.
+    <p class="footer-disclaimer">
+        Las lecturas litúrgicas y textos devocionales son cortesía de fuentes eclesiásticas y litúrgicas oficiales. MisaContigo es una plataforma independiente de evangelización y apoyo espiritual sin fines de lucro.
     </p>
-    <p style="color: var(--text-muted); font-size: 0.8rem;">&copy; 2026 MisaContigo. Todos los derechos reservados. <br> Ciudad de México, México.</p>
+    <p class="copyright">&copy; 2026 MisaContigo. Todos los derechos reservados. Ciudad de México, México.</p>
 </footer>
 
 </body>
